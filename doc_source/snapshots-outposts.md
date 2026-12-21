@@ -273,7 +273,7 @@ Open the Amazon EC2 console at [https://console\.aws\.amazon\.com/ec2/](https://
 
 1. \(Optional\) To automatically copy tags from the source volumes to the corresponding snapshots, for **Copy tags from source volume**, select **Copy tags**\. This sets snapshot metadata—such as access policies, attachment information, and cost allocation—to match the source volume\.
 
-1. \(Optional\) To assign additional custom tags to the snapshots, in the **Tags** section, choose **Add tag**, and then enter the key\-value pair\. You can add up to 50 tags\.
+1. \(Optional\) To assign additional custom tags to the snapshots, in the **Tags** section, choose **Add tag**, and then enter the key\-value pair\. You can add up to 10 tags\.
 
 1. Choose **Create Snapshot**\.
 

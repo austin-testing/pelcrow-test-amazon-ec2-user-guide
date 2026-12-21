@@ -44,7 +44,7 @@ gp3 volumes deliver a consistent baseline throughput performance of 125 MiB/s, w
 
 ### gp3 volume size<a name="gp3-sie"></a>
 
-A gp3 volume can range in size from 1 GiB to 16 TiB\.
+A gp3 volume can range in size from 1 GiB to 64 TiB\.
 
 ### Migrate to gp3 from gp2<a name="migrate-to-gp3"></a>
 
@@ -119,4 +119,4 @@ Throughput in MiB/s = IOPS performance × I/O size in KiB
 
 ### `gp2` volume size<a name="gp2-size"></a>
 
-A `gp2` volume can range in size from 1 GiB to 16 TiB\. Keep in mind that volume performance scales linearly with the volume size\.
+A `gp2` volume can range in size from 1 GiB to 16,384 GiB\. Keep in mind that volume performance scales linearly with the volume size\.

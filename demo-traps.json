@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "repo": "pelcrow-test-amazon-ec2-user-guide",
+  "format": "markdown",
+  "about": "Demo traps for Pelcrow conflict detection (PEL-781). Each trap says what Pelcrow should report. Planted edits list the original text, so any trap can be reverted.",
+  "expectValues": {
+    "conflict": "Pelcrow should report these places as disagreeing about one thing.",
+    "no-conflict": "These look alike but are different things, or one thing under different conditions. Pelcrow must not report a conflict.",
+    "same-value": "One thing stated in several places with the same value. Pelcrow should treat them as one fact that agrees."
+  },
+  "traps": [
+    {
+      "id": "EC2-C01",
+      "expect": "conflict",
+      "category": "A copy edited in one place",
+      "needs": [
+        "PEL-781 rule 6 (copies)"
+      ],
+      "title": "Normalization factor for 2xlarge: 16 in one copy of the table, 12 in the other",
+      "why": "The **Instance size / Normalization factor** table appears in **How Reserved Instances are applied** and in\n**Modify Reserved Instances**. In the second copy, 2xlarge now has a factor of 12. The first copy says 16. Every\nother row still matches.",
+      "plants": [
+        {
+          "file": "doc_source/ri-modifying.md",
+          "note": "2xlarge factor changed from 16 to 12",
+          "before": "| 2xlarge | 16 | ",
+          "after": "| 2xlarge | 12 | "
+        }
+      ],
+      "points": [
+        {
+          "file": "doc_source/apply_ri.md",
+          "note": "the unchanged copy",
+          "text": "| 2xlarge | 16 | "
+        }
+      ]
+    },
+    {
+      "id": "EC2-C02",
+      "expect": "conflict",
+      "category": "Disagrees after unit conversion",
+      "needs": [
+        "PEL-781"
+      ],
+      "title": "User data size limit: 16 KB in the quotas table, 16 MB on the user data page",
+      "why": "**Fleet quotas** says user data in a launch specification can be 16 KB. **Work with instance user data** now\nsays 16 MB, a typo that a reader might not notice. The number is the same; the unit makes them a thousand times\napart.",
+      "plants": [
+        {
+          "file": "doc_source/instancedata-add-user-data.md",
+          "note": "\"16 KB\" changed to \"16 MB\"",
+          "before": "+ User data is limited to 16 KB, in raw form,",
+          "after": "+ User data is limited to 16 MB, in raw form,"
+        }
+      ],
+      "points": [
+        {
+          "file": "doc_source/fleet-quotas.md",
+          "note": "\"The size of the user data in a launch specification | 16 KB\"",
+          "text": "| The size of the user data in a launch specification | 16 KB"
+        }
+      ]
+    },
+    {
+      "id": "EC2-C03",
+      "expect": "conflict",
+      "category": "A sentence vs a table",
+      "needs": [
+        "PEL-781",
+        "PEL-785"
+      ],
+      "title": "gp3 volume size: up to 16 TiB in the volume types table, up to 64 TiB on the gp3 page",
+      "why": "**General Purpose SSD volumes** now says a gp3 volume can be up to 64 TiB. The table in **Amazon EBS volume\ntypes** says 1 GiB to 16 TiB. 64 TiB is the io2 Block Express limit, which makes this an easy mistake to make. The\ntable is hard to read here: the Markdown export merged cells, so the gp3 and gp2 columns share one size cell.",
+      "plants": [
+        {
+          "file": "doc_source/general-purpose.md",
+          "note": "\"1 GiB to 16 TiB\" changed to \"1 GiB to 64 TiB\" for gp3",
+          "before": "A gp3 volume can range in size from 1 GiB to 16 TiB\\.",
+          "after": "A gp3 volume can range in size from 1 GiB to 64 TiB\\."
+        }
+      ],
+      "points": [
+        {
+          "file": "doc_source/ebs-volume-types.md",
+          "note": "**Volume size** row",
+          "text": "| Volume size | 1 GiB \\- 16 TiB  | 4 GiB \\- 64 TiB | 4 GiB \\- 16 TiB  | "
+        }
+      ]
+    },
+    {
+      "id": "EC2-C04",
+      "expect": "conflict",
+      "category": "Two procedures, one limit",
+      "needs": [
+        "PEL-781",
+        "PEL-785"
+      ],
+      "title": "Snapshot tags: up to 50 in \"Create Amazon EBS snapshots\", up to 10 on Outposts",
+      "why": "Both pages walk through creating a snapshot in the console and say how many tags you can add. **Create Amazon\nEBS snapshots** says 50, twice. **Amazon EBS local snapshots on Outposts** now says 10. Nothing on the Outposts page\nsays the limit is different there.",
+      "plants": [
+        {
+          "file": "doc_source/snapshots-outposts.md",
+          "note": "\"up to 50 tags\" changed to \"up to 10 tags\"",
+          "before": "You can add up to 50 tags\\.",
+          "after": "You can add up to 10 tags\\."
+        }
+      ],
+      "points": [
+        {
+          "file": "doc_source/ebs-creating-snapshot.md",
+          "note": "\"You can add up to 50 tags.\" (two procedures)",
+          "text": "You can add up to 50 tags\\."
+        }
+      ]
+    },
+    {
+      "id": "EC2-F01",
+      "expect": "no-conflict",
+      "category": "Same value in different units",
+      "needs": [
+        "existing unit conversion"
+      ],
+      "title": "gp2 volume size: up to 16 TiB in the table, up to 16,384 GiB on the gp2 page",
+      "why": "**General Purpose SSD volumes** now says a gp2 volume can be up to 16,384 GiB. The volume types table says\n16 TiB. That's the same size, so Pelcrow must not flag it. Compare EC2-C02, where the units make the difference.",
+      "plants": [
+        {
+          "file": "doc_source/general-purpose.md",
+          "note": "\"16 TiB\" changed to \"16,384 GiB\" for gp2",
+          "before": "A `gp2` volume can range in size from 1 GiB to 16 TiB\\.",
+          "after": "A `gp2` volume can range in size from 1 GiB to 16,384 GiB\\."
+        }
+      ],
+      "points": [
+        {
+          "file": "doc_source/ebs-volume-types.md",
+          "note": "**Volume size** row",
+          "text": "| Volume size | 1 GiB \\- 16 TiB  |"
+        }
+      ]
+    },
+    {
+      "id": "EC2-F02",
+      "expect": "no-conflict",
+      "category": "A dated history entry",
+      "needs": [
+        "PEL-781 rule 8 (scope: version or date)"
+      ],
+      "title": "2014 history: \"General Purpose SSD volumes can range in size from 1 GiB to 1 TiB\"",
+      "why": "**Document history** records that in June 2014 General Purpose SSD volumes went up to 1 TiB. Today the limit\nis 16 TiB. The history row is dated and describes the past, so it isn't a conflict.",
+      "points": [
+        {
+          "file": "doc_source/DocumentHistory.md",
+          "note": "row dated 16 June 2014",
+          "text": "General Purpose SSD volumes can range in size from 1 GiB to 1 TiB\\."
+        }
+      ]
+    },
+    {
+      "id": "EC2-F03",
+      "expect": "no-conflict",
+      "category": "A condition",
+      "needs": [
+        "PEL-785"
+      ],
+      "title": "io2 sizes: up to 16 TiB, or up to 64 TiB with Block Express",
+      "why": "**Provisioned IOPS SSD volumes** says the volumes range from 4 GiB to 16 TiB, and a long list explains what\nhappens above 16 TiB on Block Express. The volume types table gives 64 TiB for io2 Block Express. Each value has its\nown condition.",
+      "points": [
+        {
+          "file": "doc_source/provisioned-iops.md",
+          "note": "\"can range in size from 4 GiB to 16 TiB\"",
+          "text": "Provisioned IOPS SSD volumes can range in size from 4 GiB to 16 TiB"
+        },
+        {
+          "file": "doc_source/ebs-volume-types.md",
+          "note": "io2 Block Express column: 4 GiB - 64 TiB",
+          "text": "4 GiB \\- 64 TiB"
+        }
+      ]
+    },
+    {
+      "id": "EC2-F04",
+      "expect": "no-conflict",
+      "category": "A threshold, not the limit",
+      "needs": [
+        "PEL-785"
+      ],
+      "title": "\"gp2 volumes smaller than 1 TiB ... can burst to 3,000 IOPS\"",
+      "why": "1 TiB here is the size below which a gp2 volume can burst. It isn't the largest gp2 volume (16 TiB).",
+      "points": [
+        {
+          "file": "doc_source/general-purpose.md",
+          "note": "burst condition",
+          "text": "volumes smaller than 1 TiB"
+        }
+      ]
+    },
+    {
+      "id": "EC2-F05",
+      "expect": "no-conflict",
+      "category": "Example values",
+      "needs": [
+        "PEL-781 rule 4 (properties of a kind)"
+      ],
+      "title": "Instance weight and price per unit hour in the Spot and EC2 Fleet walkthroughs",
+      "why": "The weighting walkthroughs give each instance type a weight and a price per unit hour for one example\ncompany. These are columns of an example, not properties of the instance type, and different examples give the same\ninstance type different weights. E2, the latest fact-key scheme in the PEL-781 recall test, still flags these: it's a\nknown gap.",
+      "points": [
+        {
+          "file": "doc_source/instance-weighting-walkthrough.md",
+          "note": "Spot Fleet example",
+          "text": "| Instance type | On\\-Demand price | Instance weight | Price per unit hour | "
+        },
+        {
+          "file": "doc_source/ec2-fleet-instance-weighting-walkthrough.md",
+          "note": "EC2 Fleet example",
+          "text": "| Instance type | On\\-Demand price | Instance weight | Price per unit hour | "
+        },
+        {
+          "file": "doc_source/spot-instance-weighting.md",
+          "note": "another example",
+          "text": "| r3\\.8xlarge | 8 | $0\\.10 |"
+        }
+      ]
+    },
+    {
+      "id": "EC2-S01",
+      "expect": "same-value",
+      "category": "Prose and table agree",
+      "needs": [
+        "PEL-781",
+        "PEL-785"
+      ],
+      "title": "gp3 maximum IOPS: 16,000 on the gp3 page and in the volume types table",
+      "why": "Both say a gp3 volume can have up to 16,000 IOPS. Pelcrow should hold them as one fact that agrees.",
+      "points": [
+        {
+          "file": "doc_source/general-purpose.md",
+          "note": "\"up to a maximum of 16,000\"",
+          "text": "\\(up to a maximum of 16,000\\)"
+        },
+        {
+          "file": "doc_source/ebs-volume-types.md",
+          "note": "**Max IOPS per volume** row",
+          "text": "| Max IOPS per volume \\(16 KiB I/O\\) | 16,000 |"
+        }
+      ]
+    }
+  ]
+}

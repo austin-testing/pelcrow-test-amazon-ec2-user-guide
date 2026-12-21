@@ -104,7 +104,7 @@ To calculate the instance size footprint of a Reserved Instance, multiply the nu
 | medium | 2 | 
 | large | 4 | 
 | xlarge | 8 | 
-| 2xlarge | 16 | 
+| 2xlarge | 12 | 
 | 3xlarge | 24 | 
 | 4xlarge | 32 | 
 | 6xlarge | 48 | 
