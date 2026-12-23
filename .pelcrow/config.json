@@ -227,6 +227,11 @@
       "name": "Control traffic with security groups",
       "category": "Networking",
       "description": "Create and manage security groups that control instance traffic."
+    },
+    {
+      "name": "Manage access with IAM",
+      "category": "Security",
+      "description": "Grant and restrict access to EC2 resources with IAM policies."
     }
   ],
   "outputDirectory": "out",
