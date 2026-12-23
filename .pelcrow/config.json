@@ -42,6 +42,13 @@
       "description": "Which of this project's defined use cases this topic covers (see the project's Content Gaps page). Drives the demand-side coverage matrix — a topic with no use case tag is invisible to it."
     },
     {
+      "key": "about",
+      "label": "About",
+      "type": "string",
+      "required": false,
+      "description": "The one thing of the product this topic is about (a component, a feature, or another thing in the registry), by its registry name. Every value the topic states is filed under it unless a section or a sentence names another. Leave it out of a topic about several things (an overview, a comparison), and leave it out when you are not sure: Pelcrow works it out from the map where it can."
+    },
+    {
       "key": "audience",
       "type": "string-list",
       "label": "Audience",
@@ -110,8 +117,7 @@
       "product",
       "version",
       "platform",
-      "audience",
-      "subject"
+      "audience"
     ],
     "hierarchies": [
       {
@@ -125,8 +131,7 @@
     ],
     "display": {
       "path": [
-        "product",
-        "subject"
+        "product"
       ],
       "qualifiers": [
         "version",
