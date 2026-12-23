@@ -237,6 +237,11 @@
       "name": "Understand EC2 security",
       "category": "Security",
       "description": "Review the shared responsibility and security practices for EC2."
+    },
+    {
+      "name": "Review document history",
+      "category": "Reference",
+      "description": "Check what changed in the EC2 User Guide and when."
     }
   ],
   "outputDirectory": "out",
