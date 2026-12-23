@@ -212,6 +212,11 @@
       "name": "Find and use an AMI",
       "category": "Images",
       "description": "Find a Linux AMI and use Amazon Machine Images to start instances."
+    },
+    {
+      "name": "Attach and manage storage",
+      "category": "Storage",
+      "description": "Work with EBS volumes, instance store volumes and the root device volume."
     }
   ],
   "outputDirectory": "out",
