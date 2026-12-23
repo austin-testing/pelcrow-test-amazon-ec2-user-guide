@@ -232,6 +232,11 @@
       "name": "Manage access with IAM",
       "category": "Security",
       "description": "Grant and restrict access to EC2 resources with IAM policies."
+    },
+    {
+      "name": "Understand EC2 security",
+      "category": "Security",
+      "description": "Review the shared responsibility and security practices for EC2."
     }
   ],
   "outputDirectory": "out",
