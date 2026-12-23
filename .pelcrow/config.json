@@ -187,6 +187,11 @@
       "name": "Learn what Amazon EC2 is",
       "category": "Get started",
       "description": "Understand the EC2 service and its core concepts before launching resources."
+    },
+    {
+      "name": "Complete the Linux instance tutorial",
+      "category": "Get started",
+      "description": "Launch and connect to a first EC2 Linux instance by following the tutorial."
     }
   ],
   "outputDirectory": "out",
