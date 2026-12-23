@@ -202,6 +202,11 @@
       "name": "Launch an instance",
       "category": "Instances",
       "description": "Launch an EC2 instance from an AMI or a launch template."
+    },
+    {
+      "name": "Use Spot and Dedicated Instances",
+      "category": "Instances",
+      "description": "Choose and run Spot Instances, Dedicated Instances or EC2 Fleets to manage cost and tenancy."
     }
   ],
   "outputDirectory": "out",
