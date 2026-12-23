@@ -207,6 +207,11 @@
       "name": "Use Spot and Dedicated Instances",
       "category": "Instances",
       "description": "Choose and run Spot Instances, Dedicated Instances or EC2 Fleets to manage cost and tenancy."
+    },
+    {
+      "name": "Find and use an AMI",
+      "category": "Images",
+      "description": "Find a Linux AMI and use Amazon Machine Images to start instances."
     }
   ],
   "outputDirectory": "out",
