@@ -197,6 +197,11 @@
       "name": "Find an instance type",
       "category": "Instances",
       "description": "Compare and choose an EC2 instance type that fits a workload."
+    },
+    {
+      "name": "Launch an instance",
+      "category": "Instances",
+      "description": "Launch an EC2 instance from an AMI or a launch template."
     }
   ],
   "outputDirectory": "out",
