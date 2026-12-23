@@ -222,6 +222,11 @@
       "name": "Configure IP addressing and hostnames",
       "category": "Networking",
       "description": "Understand and set instance IP addressing and hostname types."
+    },
+    {
+      "name": "Control traffic with security groups",
+      "category": "Networking",
+      "description": "Create and manage security groups that control instance traffic."
     }
   ],
   "outputDirectory": "out",
