@@ -217,6 +217,11 @@
       "name": "Attach and manage storage",
       "category": "Storage",
       "description": "Work with EBS volumes, instance store volumes and the root device volume."
+    },
+    {
+      "name": "Configure IP addressing and hostnames",
+      "category": "Networking",
+      "description": "Understand and set instance IP addressing and hostname types."
     }
   ],
   "outputDirectory": "out",
