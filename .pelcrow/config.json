@@ -192,6 +192,11 @@
       "name": "Complete the Linux instance tutorial",
       "category": "Get started",
       "description": "Launch and connect to a first EC2 Linux instance by following the tutorial."
+    },
+    {
+      "name": "Find an instance type",
+      "category": "Instances",
+      "description": "Compare and choose an EC2 instance type that fits a workload."
     }
   ],
   "outputDirectory": "out",
